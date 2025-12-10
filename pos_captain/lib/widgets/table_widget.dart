@@ -3,10 +3,12 @@ import '../models/table_model.dart';
 
 class TableWidget extends StatelessWidget {
   final TableModel table;
+  final VoidCallback? onCloseIconTap;
 
   const TableWidget({
     super.key,
     required this.table,
+    this.onCloseIconTap,
   });
 
   // Text styles
@@ -113,22 +115,27 @@ class TableWidget extends StatelessWidget {
               ],
             ),
           ),
-          // Close icon for occupied tables
-          if (table.showCloseIcon && table.status == TableStatus.occupied)
+          // Close icon for occupied tables and merged tables
+          if ((table.status == TableStatus.occupied && table.showCloseIcon) || 
+              table.isMerged)
             Positioned(
-              top: 4,
-              right: 4,
-              child: Container(
-                width: 24,
-                height: 24,
-                decoration: const BoxDecoration(
-                  color: Colors.red,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.close,
-                  size: 16,
-                  color: Colors.white,
+              top: 1,
+              right: 3,
+              child: GestureDetector(
+                onTap: onCloseIconTap,
+                behavior: HitTestBehavior.opaque,
+                child: Container(
+                  width: 24,
+                  height: 24,
+                  decoration: const BoxDecoration(
+                    color: Colors.red,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.close,
+                    size: 16,
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ),
